@@ -1,0 +1,34 @@
+[package]
+name = "vapor_game_engine"
+version = "0.1.0"
+edition = "2021"
+description = "Easy Rust → WebAssembly 2D/3D game engine. High-level Game/App layer on top of the vapor_engine renderer."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GOSCHEN/vapor_game_engine"
+
+[workspace]
+members = ["examples/3d_basic", "examples/2d_pong"]
+
+[dependencies]
+# Renderer. Tracks the ortho-camera + quad-mesh branch on vapor_engine
+# (PR https://github.com/GOSCHEN/vapor_engine/pull/1). Swap to `branch = "main"`
+# once the PR lands.
+vapor = { git = "https://github.com/GOSCHEN/vapor_engine", branch = "feature/ortho-2d-camera" }
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+    "Document",
+    "DomRect",
+    "Element",
+    "HtmlCanvasElement",
+    "Window",
+    "Event",
+    "EventTarget",
+    "PointerEvent",
+    "KeyboardEvent",
+    "WheelEvent",
+    "console",
+]

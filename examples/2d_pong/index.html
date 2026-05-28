@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>vapor — 2D pong</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07090e; color: #d0d6ee;
+    font-family: ui-sans-serif, system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud { position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    font-size: 13px; opacity: 0.6; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<canvas id="vapor-canvas"></canvas>
+<div class="hud">W / S or ↑ / ↓ to move — left paddle is you</div>
+<script type="module">
+  import init from "./pkg/vapor_2d_pong.js";
+  await init();
+</script>
+</body>
+</html>

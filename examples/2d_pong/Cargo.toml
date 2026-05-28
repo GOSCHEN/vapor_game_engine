@@ -1,0 +1,12 @@
+[package]
+name = "vapor_2d_pong"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+vapor_game_engine = { path = "../.." }
+wasm-bindgen = "0.2"
